@@ -41,11 +41,11 @@ class DataService {
     }
   }
 
-  Future<dynamic> putUser(String idUser, String name, String job) async {
+  Future<UserUpdate?> putUser(String idUser, UserUpdate user) async {
     try {
       final response = await dio.put(
         '/users/$idUser',
-        data: {'name': name, 'job': job},
+        data: user.toMap(),
       );
 
       debugPrint('STATUS: ${response.statusCode}');
@@ -53,11 +53,7 @@ class DataService {
 
       // ReqRes biasanya mengembalikan 200 (OK) untuk PUT update user
       if (response.statusCode == 200) {
-        return {
-          'name': response.data['name'],
-          'job': response.data['job'],
-          'updatedAt': response.data['updatedAt'],
-        };
+        return UserUpdate.fromJson(response.data);
       }
 
       return null;
